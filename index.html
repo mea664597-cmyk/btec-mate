@@ -1,369 +1,640 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta name="google-site-verification" content="e0JdsSLVBd-h1CgbjhpY2zPfbHQelWi36RhNs9M2j2I" />
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BTEC MATE — المنصة الذكية لطلاب BTEC</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #060913;
-      --card-bg: rgba(15, 23, 42, 0.75);
-      --card-border: rgba(255, 255, 255, 0.11);
-      --primary: #3b82f6;
-      --primary-glow: rgba(59, 130, 246, 0.45);
-      --accent: #8b5cf6;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --success: #10b981;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.22), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.22), transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 1), #060913);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 24px 16px;
-      overflow-x: hidden;
-    }
-    .container {
-      max-width: 560px;
-      width: 100%;
-    }
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
-      padding: 38px 30px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      text-align: center;
-      animation: fadeUp 0.6s ease-out;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #93c5fd;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 10px var(--success);
-      animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.25); }
-    }
-    .version-tag {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .logo-box {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 18px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.9rem;
-      font-weight: 800;
-      color: #fff;
-      box-shadow: 0 12px 28px var(--primary-glow);
-    }
-    h1 {
-      font-size: 2.05rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      background: linear-gradient(to left, #ffffff, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.65;
-      margin-bottom: 24px;
-    }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-    .feat-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 14px;
-      padding: 12px 8px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-    .feat-item span {
-      display: block;
-      font-size: 1.25rem;
-      margin-bottom: 4px;
-    }
-    .btn-primary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 16px 22px;
-      border-radius: 16px;
-      font-size: 1.1rem;
-      font-weight: 800;
-      box-shadow: 0 10px 25px var(--primary-glow);
-      transition: all 0.25s ease;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(59, 130, 246, 0.6);
-    }
-    .install-note {
-      margin-top: 14px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-      background: rgba(15, 23, 42, 0.55);
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px dashed rgba(255, 255, 255, 0.09);
-    }
-    .stats-bar {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      gap: 12px;
-    }
-    .stat-value {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .divider-v {
-      width: 1px;
-      height: 32px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .manual-box {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-    .manual-links {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-    .manual-links a {
-      color: #e2e8f0;
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.84rem;
-      transition: all 0.2s;
-    }
-    .manual-links a:hover {
-      background: rgba(59, 130, 246, 0.18);
-      border-color: rgba(59, 130, 246, 0.45);
-      color: #ffffff;
-    }
-    .footer-credit {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      line-height: 1.7;
-    }
-    .footer-credit strong {
-      color: #93c5fd;
-      font-weight: 800;
-    }
-    .rights-note {
-      display: block;
-      margin-top: 4px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-    @media (max-width: 480px) {
-      .card { padding: 28px 20px; }
-      h1 { font-size: 1.75rem; }
-      .features { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- التحقق من ملكية الموقع في Google Search Console -->
+    <meta name="google-site-verification" content="e0JdsSLVBd-h1CgbjhpY2zPfbHQelWi36RhNs9M2j2I" />
+    <!-- تحسين ظهور الموقع في محركات البحث (SEO) -->
+    <meta name="description" content="الموقع الرسمي لتحميل تطبيق BTEC MATE لأجهزة Windows وهواتف Android - رفيقك الذكي للتميز الأكاديمي والعملي." />
+    <meta name="keywords" content="BTEC MATE, تحميل BTEC MATE, BTEC, تطبيق BTEC, المبرمج عاصم, Windows, Android" />
+    <meta property="og:title" content="BTEC MATE | التحميل الرسمي" />
+    <meta property="og:description" content="احصل على النسخة الرسمية والمحدثة من تطبيق BTEC MATE لنظامي Windows و Android مجاناً." />
+    <meta property="og:type" content="website" />
+    <title>BTEC MATE | التحميل الرسمي</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <div class="container">
-    <div class="card">
-      <div class="top-bar">
-        <div id="device-badge" class="status-pill">
-          <span class="dot"></span>
-          <span id="device-text">جاري التعرف على جهازك...</span>
-        </div>
-        <div class="version-tag">الإصدار v1.0.0</div>
-      </div>
-
-      <div class="logo-box">BM</div>
-      <h1>تطبيق BTEC MATE</h1>
-      <p class="subtitle">رفيقك الذكي لتنظيم دراستك ومهامك في نظام BTEC بسهولة وسرعة على الهاتف والكمبيوتر.</p>
-
-      <div class="features">
-        <div class="feat-item"><span>⚡</span>سريع وخفيف</div>
-        <div class="feat-item"><span>📱💻</span>أندرويد وويندوز</div>
-        <div class="feat-item"><span>🎯</span>مصمم لطلاب BTEC</div>
-      </div>
-
-      <a id="main-download-btn" href="#" class="btn-primary">
-        <span>⬇️</span>
-        <span id="btn-text">تحميل التطبيق</span>
-      </a>
-
-      <div id="install-note" class="install-note"></div>
-
-      <div class="stats-bar">
-        <div class="stat">
-          <div class="stat-value">👁️ <span id="visitor-count">...</span></div>
-          <div class="stat-label">عدد زيارات الموقع</div>
-        </div>
-        <div class="divider-v"></div>
-        <div class="stat">
-          <div class="stat-value">✅ مجاني</div>
-          <div class="stat-label">متاح لجميع الطلاب</div>
-        </div>
-      </div>
-
-      <div class="manual-box">
-        <div>أو اختر النسخة يدوياً حسب جهازك:</div>
-        <div class="manual-links">
-          <a id="android-link" href="#">📱 نسخة Android (APK)</a>
-          <a id="windows-link" href="#">💻 نسخة Windows (ZIP)</a>
-        </div>
-      </div>
-
-      <footer class="footer-credit">
-        <div>تم تصميم وتطوير الموقع والتطبيق بواسطة المبرمج <strong>عاصم</strong></div>
-        <span class="rights-note">© جميع الحقوق محفوظة لـ BTEC MATE — الإصدار v1.0.0</span>
-      </footer>
-    </div>
-  </div>
-
-  <script>
-    const ANDROID_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/download/v1.0.0/BTEC_MATE.apk";
-    const WINDOWS_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/download/v1.0.0/BTEC_MATE_Windows.zip";
-
-    document.getElementById("android-link").href = ANDROID_URL;
-    document.getElementById("windows-link").href = WINDOWS_URL;
-
-    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    const isAndroid = /android/i.test(userAgent);
-    const isWindows = /windows/i.test(userAgent);
-
-    const deviceText = document.getElementById("device-text");
-    const btnText = document.getElementById("btn-text");
-    const mainBtn = document.getElementById("main-download-btn");
-    const note = document.getElementById("install-note");
-
-    if (isAndroid) {
-      deviceText.textContent = "تم اكتشاف جهاز: Android";
-      btnText.textContent = "تحميل نسخة الأندرويد (.APK)";
-      mainBtn.href = ANDROID_URL;
-      note.textContent = "💡 بعد التحميل، افتح الملف وفعّل خيار (التثبيت من مصادر غير معروفة) إذا طُلب منك.";
-    } else if (isWindows) {
-      deviceText.textContent = "تم اكتشاف جهاز: Windows";
-      btnText.textContent = "تحميل نسخة الويندوز (98.7 MB)";
-      mainBtn.href = WINDOWS_URL;
-      note.textContent = "💡 بعد التحميل، فك الضغط عن الملف ثم افتح المجلد وشغّل برنامج BTEC_MATE.exe.";
-    } else {
-      deviceText.textContent = "اختر نظام التشغيل المناسب";
-      btnText.textContent = "تحميل نسخة Windows (98.7 MB)";
-      mainBtn.href = WINDOWS_URL;
-      note.textContent = "💡 إذا كنت تتصفح من هاتف أندرويد، اختر (نسخة Android) من الأزرار بالأسفل.";
-    }
-
-    const countEl = document.getElementById("visitor-count");
-    fetch("https://api.counterapi.dev/v1/btec-mate-mea664597/visits/up")
-      .then(res => res.json())
-      .then(data => {
-        if (data && typeof data.count === "number") {
-          countEl.textContent = data.count.toLocaleString("en-US");
-        } else {
-          countEl.textContent = "1+";
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            dark: '#090d16',
+                        }
+                    }
+                }
+            }
         }
-      })
-      .catch(() => {
-        let localVisits = parseInt(localStorage.getItem("btec_mate_visits") || "0", 10) + 1;
-        localStorage.setItem("btec_mate_visits", localVisits);
-        countEl.textContent = localVisits;
-      });
-  </script>
+    </script>
 
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #060913;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.35);
+            transform: translateY(-4px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pulse-dot {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-grid min-h-screen flex flex-col relative selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Decorative Ambient Orbs -->
+    <div class="fixed top-0 right-0 -z-10 w-[30rem] h-[30rem] bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="fixed bottom-0 left-0 -z-10 w-[28rem] h-[28rem] bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <!-- Header / Navbar -->
+    <header class="w-full border-b border-white/5 bg-slate-950/40 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-layer-group text-white text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-black tracking-wide text-white block leading-none">BTEC MATE</span>
+                    <span class="text-[11px] text-cyan-400 font-semibold tracking-wider">المنصة الرسمية للتحميل</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="#features" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors px-3 py-2 rounded-xl hover:bg-white/5">
+                    المميزات
+                </a>
+                <a href="#downloads" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors px-3 py-2 rounded-xl hover:bg-white/5">
+                    <i class="fa-solid fa-download text-cyan-400"></i>
+                    النسخ المتاحة
+                </a>
+                <a href="#guide" class="inline-flex items-center gap-2 text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/10 text-white px-4 py-2 rounded-xl transition-all">
+                    <i class="fa-solid fa-book-open text-indigo-300"></i>
+                    <span>دليل التثبيت</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="pt-16 pb-12 sm:pt-24 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+            <!-- Live Visitor Counter Badge -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-slate-900/80 border border-white/10 rounded-full px-5 py-2.5 mb-8 shadow-xl backdrop-blur-md">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
+                    <span class="text-xs sm:text-sm text-slate-300 font-semibold">عدد الزوار الفعليين:</span>
+                    <span id="visitor-count" class="text-sm sm:text-base font-extrabold text-white tabular-nums min-w-[3rem] text-center">
+                        <i class="fa-solid fa-circle-notch fa-spin text-cyan-400 text-xs"></i>
+                    </span>
+                </div>
+                <span class="hidden sm:inline text-white/15">|</span>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-down text-indigo-400 text-xs"></i>
+                    <span class="text-xs sm:text-sm text-slate-300 font-semibold">عدد التحميلات:</span>
+                    <span id="download-count" class="text-sm sm:text-base font-extrabold text-cyan-300 tabular-nums min-w-[2.5rem] text-center">
+                        <i class="fa-solid fa-circle-notch fa-spin text-indigo-400 text-xs"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Hero Title -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-black leading-tight mb-6 tracking-tight">
+                <span class="gradient-text">تطبيق BTEC MATE</span>
+                <br>
+                <span class="text-white text-2xl sm:text-3xl md:text-4xl font-bold mt-3 block">رفيقك الذكي للتميز الأكاديمي والعملي</span>
+            </h1>
+
+            <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                احصل على النسخة الرسمية والمحدثة من تطبيق <strong class="text-slate-200">BTEC MATE</strong> مباشرة لأجهزة الكمبيوتر بنظام <span class="text-cyan-400 font-semibold">Windows</span> وهواتف <span class="text-emerald-400 font-semibold">Android</span> بأداء فائق وواجهة تدعم العربية والإنجليزية.
+            </p>
+
+            <!-- Quick CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#downloads" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold text-base shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.02]">
+                    <i class="fa-solid fa-download"></i>
+                    تحميل الآن مجاناً
+                </a>
+                <button onclick="copySiteLink()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-base transition-all">
+                    <i class="fa-solid fa-share-nodes text-cyan-400"></i>
+                    <span id="copy-link-text">نسخ رابط الموقع</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card rounded-2xl p-5 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-extrabold text-white text-sm mb-1">سرعة واستجابة عالية</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">تشغيل سلس على أجهزة الكمبيوتر والهواتف دون تعقيد.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <h3 class="font-extrabold text-white text-sm mb-1">دعم ثنائي اللغة</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">واجهة متكاملة تدعم اللغتين العربية والإنجليزية.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-extrabold text-white text-sm mb-1">إصدارات موثقة</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">ملفات رسمية منشورة عبر GitHub Releases.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-rotate"></i>
+                    </div>
+                    <h3 class="font-extrabold text-white text-sm mb-1">تحديثات مستمرة</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">إمكانية الوصول السريع لأحدث إصدارات التطبيق.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Cards Section -->
+        <section id="downloads" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">اختر نسختك المفضلة</h2>
+                <p class="text-slate-400 text-sm sm:text-base">ملفات موثوقة ومفحوصة بالكامل وجاهزة للتثبيت الفوري</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                
+                <!-- Windows Card -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl -translate-x-10 -translate-y-10 pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 text-3xl shadow-inner">
+                                    <i class="fa-brands fa-windows"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-extrabold text-white">نسخة ويندوز (Windows)</h3>
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-400/20 px-2.5 py-1 rounded-full mt-1">
+                                        <i class="fa-solid fa-desktop"></i>
+                                        متوافق مع Windows 10 / 11
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/60 border border-white/5 rounded-2xl p-4 sm:p-5 mb-6 space-y-3">
+                            <div class="flex items-center justify-between text-sm border-b border-white/5 pb-2.5">
+                                <span class="text-slate-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-file-zipper text-sky-400"></i> اسم الملف:
+                                </span>
+                                <span class="font-mono text-xs sm:text-sm text-slate-100 bg-white/5 px-2.5 py-1 rounded-lg" dir="ltr">BTEC_MATE_Windows.zip</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm border-b border-white/5 pb-2.5">
+                                <span class="text-slate-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-weight-hanging text-sky-400"></i> الحجم المضغوط:
+                                </span>
+                                <span class="font-bold text-white">~98.7 MB <span class="text-xs text-slate-400 font-normal">(103,462,283 بايت)</span></span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm border-b border-white/5 pb-2.5">
+                                <span class="text-slate-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-folder-open text-sky-400"></i> الحجم بعد فك الضغط:
+                                </span>
+                                <span class="font-bold text-slate-200">~220.6 MB</span>
+                            </div>
+                            <div class="flex items-start justify-between text-sm pt-1 gap-4">
+                                <span class="text-slate-400 flex items-center gap-2 shrink-0">
+                                    <i class="fa-solid fa-list-check text-sky-400"></i> المحتويات الرئيسية:
+                                </span>
+                                <div class="flex flex-wrap gap-1.5 justify-end">
+                                    <span class="text-[11px] bg-white/5 border border-white/10 text-slate-300 px-2 py-0.5 rounded-md font-mono">BTEC_MATE.exe</span>
+                                    <span class="text-[11px] bg-white/5 border border-white/10 text-slate-300 px-2 py-0.5 rounded-md font-mono">ar.pak</span>
+                                    <span class="text-[11px] bg-white/5 border border-white/10 text-slate-300 px-2 py-0.5 rounded-md font-mono">en-US.pak</span>
+                                    <span class="text-[11px] bg-white/5 border border-white/10 text-amber-300 px-2 py-0.5 rounded-md">اقرأني.txt</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                <span>دعم كامل للغتين العربية والإنجليزية مدمج داخل التطبيق</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                <span>يعمل مباشرة بعد فك الضغط دون الحاجة لتثبيت معقد</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                <span>يتضمن 23 ملفاً كاملاً مع مكتبات الرسوميات والترجمة</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="handleDownload('windows')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-extrabold text-base shadow-lg shadow-sky-500/20 flex items-center justify-center gap-3 transition-all active:scale-[0.98]">
+                        <i class="fa-brands fa-windows text-xl"></i>
+                        <span>تحميل لنظام Windows</span>
+                        <i class="fa-solid fa-arrow-down text-sm opacity-80"></i>
+                    </button>
+                </div>
+
+                <!-- Android Card -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl -translate-x-10 -translate-y-10 pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-3xl shadow-inner">
+                                    <i class="fa-brands fa-android"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-extrabold text-white">نسخة أندرويد (Android APK)</h3>
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-400/20 px-2.5 py-1 rounded-full mt-1">
+                                        <i class="fa-solid fa-mobile-screen-button"></i>
+                                        تثبيت مباشر للهواتف والأجهزة اللوحية
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/60 border border-white/5 rounded-2xl p-4 sm:p-5 mb-6 space-y-3">
+                            <div class="flex items-center justify-between text-sm border-b border-white/5 pb-2.5">
+                                <span class="text-slate-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-box-archive text-emerald-400"></i> صيغة الملف:
+                                </span>
+                                <span class="font-mono text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-lg">APK Installer</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm border-b border-white/5 pb-2.5">
+                                <span class="text-slate-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-shield-halved text-emerald-400"></i> التوقيع الرقمي:
+                                </span>
+                                <span class="font-bold text-white flex items-center gap-1.5">
+                                    <i class="fa-solid fa-certificate text-emerald-400 text-xs"></i>
+                                    موثق بشهادة BTEC MATE
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm border-b border-white/5 pb-2.5">
+                                <span class="text-slate-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-code text-emerald-400"></i> المعمارية والواجهة:
+                                </span>
+                                <span class="font-bold text-slate-200">واجهة سريعة متجاوبة بالكامل</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm pt-1">
+                                <span class="text-slate-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-lock text-emerald-400"></i> حالة الأمان:
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                                    مفحوص وآمن 100%
+                                </span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                <span>حجم خفيف وسرعة عالية في التصفح والاستخدام</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                <span>موثق رسمياً بشهادة توقيع META-INF/BTEC</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                <span>يدعم مختلف قياسات الشاشات والهواتف الذكية</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="handleDownload('android')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-base shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-3 transition-all active:scale-[0.98]">
+                        <i class="fa-brands fa-android text-xl"></i>
+                        <span>تحميل لنظام Android</span>
+                        <i class="fa-solid fa-arrow-down text-sm opacity-80"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Quick Installation Guide Section -->
+        <section id="guide" class="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="glass-card rounded-3xl p-6 sm:p-10">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">دليل التثبيت السريع</h2>
+                    <p class="text-slate-400 text-sm">اتبع الخطوات البسيطة التالية لتشغيل التطبيق بدون أي مشاكل</p>
+                </div>
+
+                <div class="flex justify-center gap-3 mb-8">
+                    <button id="tab-windows" onclick="switchTab('windows')" class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-lg shadow-indigo-500/25">
+                        <i class="fa-brands fa-windows"></i>
+                        تثبيت ويندوز
+                    </button>
+                    <button id="tab-android" onclick="switchTab('android')" class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-white/5 text-slate-300 hover:bg-white/10">
+                        <i class="fa-brands fa-android"></i>
+                        تثبيت أندرويد
+                    </button>
+                </div>
+
+                <div id="content-windows" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-slate-950/50 border border-white/5 rounded-2xl p-5 relative">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 font-black flex items-center justify-center mb-4">1</div>
+                        <h4 class="font-bold text-white mb-2">فك الضغط عن الملف</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed">بعد تحميل ملف <span class="text-slate-200 font-mono text-xs">BTEC_MATE_Windows.zip</span>، اضغط بزر الماوس الأيمن واختر استخراج الكل (Extract All).</p>
+                    </div>
+                    <div class="bg-slate-950/50 border border-white/5 rounded-2xl p-5 relative">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 font-black flex items-center justify-center mb-4">2</div>
+                        <h4 class="font-bold text-white mb-2">مراجعة ملف التعليمات</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed">افتح المجلد المستخرج واقرأ ملف <span class="text-amber-300 font-semibold">اقرأني.txt</span> للاطلاع على أي ملاحظات مهمة خاصة بالتشغيل.</p>
+                    </div>
+                    <div class="bg-slate-950/50 border border-white/5 rounded-2xl p-5 relative">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 font-black flex items-center justify-center mb-4">3</div>
+                        <h4 class="font-bold text-white mb-2">تشغيل التطبيق</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed">انقر مرتين على ملف <span class="text-sky-300 font-mono text-xs">BTEC_MATE.exe</span> وسيعمل التطبيق فوراً بالواجهة الكاملة.</p>
+                    </div>
+                </div>
+
+                <div id="content-android" class="hidden grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-slate-950/50 border border-white/5 rounded-2xl p-5 relative">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 font-black flex items-center justify-center mb-4">1</div>
+                        <h4 class="font-bold text-white mb-2">تحميل ملف APK</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed">اضغط على زر تحميل نسخة أندرويد وانتظر حتى يكتمل تنزيل ملف التثبيت على هاتفك.</p>
+                    </div>
+                    <div class="bg-slate-950/50 border border-white/5 rounded-2xl p-5 relative">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 font-black flex items-center justify-center mb-4">2</div>
+                        <h4 class="font-bold text-white mb-2">السماح بالتثبيت</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed">افتح الملف، وإذا طلب منك الهاتف السماح بالتثبيت من "مصادر غير معروفة"، قم بتفعيل الخيار.</p>
+                    </div>
+                    <div class="bg-slate-950/50 border border-white/5 rounded-2xl p-5 relative">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 font-black flex items-center justify-center mb-4">3</div>
+                        <h4 class="font-bold text-white mb-2">ابدأ الاستخدام</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed">اضغط على "تثبيت" (Install) وبمجرد الانتهاء ستجد أيقونة <span class="text-emerald-300 font-semibold">BTEC MATE</span> على شاشتك.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="glass-card rounded-3xl p-6 sm:p-10">
+                <h2 class="text-2xl font-extrabold text-white mb-6 text-center">الأسئلة الشائعة</h2>
+                <div class="space-y-3 text-sm">
+                    <details class="bg-slate-950/50 border border-white/5 rounded-2xl p-4">
+                        <summary class="font-bold text-white cursor-pointer">هل التطبيق مجاني بالكامل؟</summary>
+                        <p class="text-slate-400 mt-2 leading-relaxed">نعم، يمكنك تحميل نسختي Windows وAndroid مجاناً من هذه الصفحة.</p>
+                    </details>
+                    <details class="bg-slate-950/50 border border-white/5 rounded-2xl p-4">
+                        <summary class="font-bold text-white cursor-pointer">كيف أحصل على أحدث إصدار؟</summary>
+                        <p class="text-slate-400 mt-2 leading-relaxed">يتم نشر التحديثات عبر صفحة الإصدارات (Releases) في مستودع GitHub الرسمي للتطبيق.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-slate-950/70 backdrop-blur-md py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-right">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-indigo-400"></i>
+                    <span>جميع الحقوق محفوظة لتطبيق <strong class="text-slate-200">BTEC MATE</strong> &copy; 2026</span>
+                </div>
+                <span class="hidden sm:inline text-white/15">|</span>
+                <div class="flex items-center gap-2 text-slate-300">
+                    <i class="fa-solid fa-code text-cyan-400 text-xs"></i>
+                    <span>تم تصميم الموقع بواسطة <strong class="text-white font-bold">المبرمج عاصم</strong></span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+                <a href="https://github.com/mea664597-cmyk/btec-mate/releases" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1.5 rounded-full hover:bg-cyan-500/20 transition">
+                    <i class="fa-brands fa-github"></i> الإصدارات
+                </a>
+                <span class="flex items-center gap-1.5 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full">
+                    <i class="fa-solid fa-shield-check"></i> تحميل آمن ومباشر
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 border border-white/15 shadow-2xl transform transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 text-xl mb-4">
+                <i class="fa-solid fa-link"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-extrabold text-white mb-2">إعداد رابط التحميل</h3>
+            <p id="modal-body" class="text-slate-300 text-sm leading-relaxed mb-6">
+                هذا الرابط مؤقت حالياً. لتفعيل التحميل المباشر، استبدل الرابط داخل الكود برابط الملف من GitHub Releases.
+            </p>
+            <div class="bg-slate-950 rounded-xl p-3 mb-6 border border-white/5 text-left font-mono text-xs text-cyan-300 overflow-x-auto" dir="ltr">
+                <span id="modal-code">const WINDOWS_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/...";</span>
+            </div>
+            <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors">
+                حسناً، فهمت
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        // ضع روابط التحميل المباشرة من GitHub Releases هنا:
+        const WINDOWS_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/latest";
+        const ANDROID_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/latest";
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'btec-mate-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db = null;
+        let currentUser = null;
+        let statsDocRef = null;
+
+        const visitorEl = document.getElementById('visitor-count');
+        const downloadEl = document.getElementById('download-count');
+
+        async function initFirebaseCounters() {
+            if (!firebaseConfig) {
+                visitorEl.textContent = "0";
+                downloadEl.textContent = "0";
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (initialAuthToken) {
+                    const cred = await signInWithCustomToken(auth, initialAuthToken);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                statsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'btec_mate_stats', 'counters');
+
+                const snap = await getDoc(statsDocRef);
+                if (!snap.exists()) {
+                    await setDoc(statsDocRef, { visitors: 1, downloads: 0 });
+                } else {
+                    await updateDoc(statsDocRef, { visitors: increment(1) });
+                }
+
+                onSnapshot(statsDocRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        visitorEl.textContent = Number(data.visitors || 0).toLocaleString('en-US');
+                        downloadEl.textContent = Number(data.downloads || 0).toLocaleString('en-US');
+                    }
+                });
+            } catch (error) {
+                console.error("Firebase initialization failed:", error);
+                visitorEl.textContent = "—";
+                downloadEl.textContent = "—";
+            }
+        }
+
+        async function recordDownloadClick() {
+            if (!db || !currentUser || !statsDocRef) return;
+            try {
+                await updateDoc(statsDocRef, { downloads: increment(1) });
+            } catch (err) {
+                console.error("Failed to increment downloads:", err);
+            }
+        }
+
+        window.handleDownload = async function(platform) {
+            await recordDownloadClick();
+            const url = platform === 'windows' ? WINDOWS_DOWNLOAD_URL : ANDROID_DOWNLOAD_URL;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        };
+
+        window.copySiteLink = async function() {
+            const label = document.getElementById('copy-link-text');
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                if (label) {
+                    const prev = label.textContent;
+                    label.textContent = "تم نسخ الرابط ✓";
+                    setTimeout(() => { label.textContent = prev; }, 2000);
+                }
+            } catch (_) {}
+        };
+
+        window.closeModal = function() {
+            const modal = document.getElementById('info-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.switchTab = function(tab) {
+            const winTab = document.getElementById('tab-windows');
+            const andTab = document.getElementById('tab-android');
+            const winContent = document.getElementById('content-windows');
+            const andContent = document.getElementById('content-android');
+
+            if (tab === 'windows') {
+                winTab.className = "px-6 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-lg shadow-indigo-500/25";
+                andTab.className = "px-6 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-white/5 text-slate-300 hover:bg-white/10";
+                winContent.classList.remove('hidden');
+                winContent.classList.add('grid');
+                andContent.classList.add('hidden');
+                andContent.classList.remove('grid');
+            } else {
+                andTab.className = "px-6 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-emerald-600 text-white shadow-lg shadow-emerald-500/25";
+                winTab.className = "px-6 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-white/5 text-slate-300 hover:bg-white/10";
+                andContent.classList.remove('hidden');
+                andContent.classList.add('grid');
+                winContent.classList.add('hidden');
+                winContent.classList.remove('grid');
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', initFirebaseCounters);
+    </script>
 </body>
 </html>
