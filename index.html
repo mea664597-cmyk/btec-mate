@@ -11,6 +11,28 @@
     <meta property="og:title" content="BTEC MATE | التحميل الرسمي" />
     <meta property="og:description" content="احصل على النسخة الرسمية والمحدثة من تطبيق BTEC MATE لنظامي Windows و Android مجاناً." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mea664597-cmyk.github.io/btec-mate/" />
+    <link rel="canonical" href="https://mea664597-cmyk.github.io/btec-mate/" />
+    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "BTEC MATE",
+      "operatingSystem": "Windows, Android",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://mea664597-cmyk.github.io/btec-mate/",
+      "author": {
+        "@type": "Person",
+        "name": "المبرمج عاصم"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
     <title>BTEC MATE | التحميل الرسمي</title>
     
     <!-- Tailwind CSS -->
@@ -514,9 +536,9 @@
     </div>
 
     <script type="module">
-        // ضع روابط التحميل المباشرة من GitHub Releases هنا:
-        const WINDOWS_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/latest";
-        const ANDROID_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/latest";
+        // روابط التحميل المباشرة من GitHub Releases (الإصدار v1.0.1)
+        const WINDOWS_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/download/v1.0.1/BTEC_MATE_Windows.zip";
+        const ANDROID_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/download/v1.0.1/BTEC_MATE.1.apk";
 
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -587,10 +609,42 @@
             }
         }
 
+        function triggerDirectDownload(url, filename) {
+            try {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename || '';
+                link.rel = 'noopener noreferrer';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (_) {
+                window.location.href = url;
+            }
+        }
+
+        function showDownloadToast(platformName) {
+            let toast = document.getElementById('download-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'download-toast';
+                toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900/95 border border-emerald-400/40 text-white text-sm font-bold shadow-2xl flex items-center gap-2.5';
+                document.body.appendChild(toast);
+            }
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>بدأ تنزيل نسخة ${platformName}...</span>`;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
         window.handleDownload = async function(platform) {
+            const isWindows = platform === 'windows';
+            const url = isWindows ? WINDOWS_DOWNLOAD_URL : ANDROID_DOWNLOAD_URL;
+            const fileName = isWindows ? 'BTEC_MATE_Windows.zip' : 'BTEC_MATE.1.apk';
+
+            showDownloadToast(isWindows ? 'Windows' : 'Android');
+            triggerDirectDownload(url, fileName);
             await recordDownloadClick();
-            const url = platform === 'windows' ? WINDOWS_DOWNLOAD_URL : ANDROID_DOWNLOAD_URL;
-            window.open(url, '_blank', 'noopener,noreferrer');
         };
 
         window.copySiteLink = async function() {
