@@ -294,7 +294,7 @@
                                 <span class="text-slate-400 flex items-center gap-2">
                                     <i class="fa-solid fa-weight-hanging text-sky-400"></i> الحجم المضغوط:
                                 </span>
-                                <span class="font-bold text-white">~98.7 MB <span class="text-xs text-slate-400 font-normal">(103,462,283 بايت)</span></span>
+                                <span class="font-bold text-white">~98.7 MB <span class="text-xs text-slate-400 font-normal">(103,463,579 بايت)</span></span>
                             </div>
                             <div class="flex items-center justify-between text-sm border-b border-white/5 pb-2.5">
                                 <span class="text-slate-400 flex items-center gap-2">
@@ -536,76 +536,44 @@
     </div>
 
     <script type="module">
-        // روابط التحميل المباشرة من GitHub Releases (الإصدار v1.0.1)
-        const WINDOWS_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/download/v1.0.1/BTEC_MATE_Windows.zip";
-        const ANDROID_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/download/v1.0.1/BTEC_MATE.1.apk";
-
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'btec-mate-app';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-
-        let db = null;
-        let currentUser = null;
-        let statsDocRef = null;
+        // روابط التحميل المباشرة من GitHub Releases (الإصدار v1.0.2)
+        const WINDOWS_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/download/v1.0.2/BTEC_MATE_Windows.zip";
+        const ANDROID_DOWNLOAD_URL = "https://github.com/mea664597-cmyk/btec-mate/releases/download/v1.0.2/BTEC_MATE.apk";
 
         const visitorEl = document.getElementById('visitor-count');
         const downloadEl = document.getElementById('download-count');
 
-        async function initFirebaseCounters() {
-            if (!firebaseConfig) {
-                visitorEl.textContent = "0";
-                downloadEl.textContent = "0";
-                return;
-            }
-
+        // 1. جلب عدد التحميلات الحقيقي مباشرة من GitHub Releases API
+        async function loadRealGitHubDownloads() {
             try {
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (initialAuthToken) {
-                    const cred = await signInWithCustomToken(auth, initialAuthToken);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
-
-                if (!currentUser) return;
-
-                statsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'btec_mate_stats', 'counters');
-
-                const snap = await getDoc(statsDocRef);
-                if (!snap.exists()) {
-                    await setDoc(statsDocRef, { visitors: 1, downloads: 0 });
-                } else {
-                    await updateDoc(statsDocRef, { visitors: increment(1) });
-                }
-
-                onSnapshot(statsDocRef, (docSnap) => {
-                    if (docSnap.exists()) {
-                        const data = docSnap.data();
-                        visitorEl.textContent = Number(data.visitors || 0).toLocaleString('en-US');
-                        downloadEl.textContent = Number(data.downloads || 0).toLocaleString('en-US');
+                const res = await fetch('https://api.github.com/repos/mea664597-cmyk/btec-mate/releases');
+                if (!res.ok) throw new Error('GitHub API error');
+                const releases = await res.json();
+                let totalDownloads = 0;
+                releases.forEach((rel) => {
+                    if (Array.isArray(rel.assets)) {
+                        rel.assets.forEach((asset) => {
+                            totalDownloads += Number(asset.download_count || 0);
+                        });
                     }
                 });
-            } catch (error) {
-                console.error("Firebase initialization failed:", error);
-                visitorEl.textContent = "—";
+                downloadEl.textContent = totalDownloads.toLocaleString('en-US');
+            } catch (err) {
+                console.error("Failed to load GitHub downloads:", err);
                 downloadEl.textContent = "—";
             }
         }
 
-        async function recordDownloadClick() {
-            if (!db || !currentUser || !statsDocRef) return;
+        // 2. جلب وزيادة عدد الزوار الحقيقي عبر CounterAPI (يعمل على GitHub Pages بدون سيرفر)
+        async function loadRealVisitorCount() {
             try {
-                await updateDoc(statsDocRef, { downloads: increment(1) });
+                const res = await fetch('https://api.counterapi.dev/v1/btec-mate-mea664597/visits/up');
+                if (!res.ok) throw new Error('Counter API error');
+                const data = await res.json();
+                visitorEl.textContent = Number(data.count || 0).toLocaleString('en-US');
             } catch (err) {
-                console.error("Failed to increment downloads:", err);
+                console.error("Failed to load visitor count:", err);
+                visitorEl.textContent = "—";
             }
         }
 
@@ -640,11 +608,17 @@
         window.handleDownload = async function(platform) {
             const isWindows = platform === 'windows';
             const url = isWindows ? WINDOWS_DOWNLOAD_URL : ANDROID_DOWNLOAD_URL;
-            const fileName = isWindows ? 'BTEC_MATE_Windows.zip' : 'BTEC_MATE.1.apk';
+            const fileName = isWindows ? 'BTEC_MATE_Windows.zip' : 'BTEC_MATE.apk';
 
             showDownloadToast(isWindows ? 'Windows' : 'Android');
             triggerDirectDownload(url, fileName);
-            await recordDownloadClick();
+
+            // زيادة فورية ظاهرة للمستخدم ثم تحديث الرقم الحقيقي من GitHub بعد قليل
+            const current = parseInt((downloadEl.textContent || '0').replace(/,/g, ''), 10);
+            if (!Number.isNaN(current)) {
+                downloadEl.textContent = (current + 1).toLocaleString('en-US');
+            }
+            setTimeout(loadRealGitHubDownloads, 4000);
         };
 
         window.copySiteLink = async function() {
@@ -688,7 +662,10 @@
             }
         };
 
-        window.addEventListener('DOMContentLoaded', initFirebaseCounters);
+        window.addEventListener('DOMContentLoaded', () => {
+            loadRealVisitorCount();
+            loadRealGitHubDownloads();
+        });
     </script>
 </body>
 </html>
